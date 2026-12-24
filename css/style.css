@@ -20,6 +20,7 @@ svg{display:block}
 .big.w{background:#fff;box-shadow:0 7px 0 var(--r5)}
 .big:active{transform:translateY(5px);box-shadow:0 2px 0 var(--r5)}.tap:active{transform:scale(.96)}
 .scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.big{text-decoration:none}
 .link{text-decoration:underline;text-underline-offset:4px;font-weight:700;min-height:48px;padding:0 6px}
 
 /* home */
@@ -42,7 +43,7 @@ svg{display:block}
 .hero .say{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.6vh,24px);max-width:min(590px,46vw);position:relative}
 .hero h1{font-size:clamp(38px,5.9vw,86px);padding-top:.12em}.hero h1.joke{font-size:clamp(26px,3vw,44px);line-height:1.15;min-height:2.3em;display:flex;align-items:flex-end}
 .hero .big{font-size:clamp(34px,3.6vw,54px);min-height:clamp(76px,11vh,104px);min-width:clamp(210px,23vw,340px);border-radius:28px;box-shadow:0 9px 0 var(--yd)}
-.doors{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.4vw,20px);width:100%;max-width:min(1320px,calc(36vh*4.25 + 80px));margin:0 auto}
+.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(10px,1.3vw,18px);width:100%;max-width:min(1320px,calc(36vh*5.13 + 90px));margin:0 auto}
 .door,.doorc{padding:0}
 .door{position:relative;aspect-ratio:248/290;border-radius:clamp(22px,2.4vw,34px);overflow:hidden;background:var(--r3);color:#fff;display:flex;flex-direction:column;box-shadow:0 12px 0 #362373;transition:transform .15s}
 .doorc{transition:transform .15s}.door:hover,.doorc:hover{transform:translateY(-5px)}
@@ -163,7 +164,7 @@ svg{display:block}
 .tray{background:var(--r0);padding:12px 18px;display:flex;gap:8px;overflow-x:auto;min-height:104px;align-items:center}
 .tray button{font-size:54px;line-height:1.15;flex:none;min-width:70px}
 
-.over{position:fixed;inset:0;z-index:50;background:var(--r3);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:26px;overflow:auto}
+.over{position:fixed;inset:0;z-index:50;background:var(--r3);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;text-align:center;padding:26px;overflow:auto}
 .over>*{position:relative;z-index:1}.over>.scene{position:fixed;z-index:0}.over .big.w{box-shadow:0 7px 0 var(--r6)}.scene+h2{margin-top:auto}.over.wh{background:var(--r0);color:var(--ink)}
 .over h2{font-size:clamp(40px,6.5vw,84px)}.over p{font-size:26px;max-width:24em}
 .over .u{width:clamp(120px,17vw,210px);height:auto;margin:auto auto 0}.over .btns{justify-content:center;margin-bottom:auto}
@@ -197,7 +198,6 @@ svg{display:block}
  .hero .say{max-width:none;flex:1;gap:12px}.hero h1{font-size:clamp(28px,9vw,38px)}.hero h1.joke{font-size:20px}.hero .big{min-width:0;width:100%;max-width:200px;font-size:31px;min-height:62px;border-radius:22px;box-shadow:0 7px 0 var(--yd)}
  .doors{grid-template-columns:1fr 1fr;gap:18px 12px;max-width:460px}.door{aspect-ratio:170/158;border-radius:24px;box-shadow:0 8px 0 #362373}.door b{font-size:24px;padding:.42em 4px .26em}
  .door .art:before{left:12%;width:76%;top:0}.door .art:after{top:88%}
- .door:last-child{grid-column:span 2;aspect-ratio:350/130;flex-direction:row;align-items:center}.door:last-child .art{height:100%;flex:0 0 52%}.door:last-child .art:before{width:66%;left:17%;top:-4%}.door:last-child .art:after{display:none}.door:last-child b{background:none;flex:1;font-size:32px}
  .home>.hills{top:32%;height:68%}.home>.hb{display:none}
  .grown{grid-template-columns:1fr;padding:34px 20px}
  .round{width:56px;height:56px;box-shadow:0 5px 0 var(--edge)}.round svg{width:29px}.count{height:48px;font-size:21px;padding:3px 13px 0;border-radius:16px;box-shadow:0 5px 0 var(--edge)}
@@ -214,18 +214,21 @@ svg{display:block}
 /* tablet held upright */
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
  .hero{margin-top:0;flex:0 1 auto;padding:5vh 0 6vh}.hero .mascot{--d:min(30vh,32vw)}.hero h1{font-size:62px}.home>.hills{top:36%;height:64%}.home>.hb{display:none}
- .doors{grid-template-columns:repeat(6,1fr);max-width:680px;gap:26px 20px}.door{grid-column:span 2}.door:nth-child(n+4){grid-column:span 3;aspect-ratio:330/260}.door b{font-size:32px}.door:nth-child(n+4) .art:before{left:20%;width:60%}
+ .doors{grid-template-columns:repeat(6,1fr);max-width:680px;gap:26px 20px}.door{grid-column:span 2}.door b{font-size:32px}
  .shelf,.n5{--n:2;max-width:640px}.doorc .art{height:26vh}.n5 .doorc .art{height:19vh}.n5 .doorc .art svg{height:15vh}.doorc b{font-size:38px}.bookc b{font-size:28px}
  .letter .glyph{height:46vh}
 }
 /* small laptop, and phone held sideways */
 @media(max-height:720px) and (orientation:landscape){
+ .paint .pal{grid-template-columns:repeat(4,54px)}.pal button{width:54px;height:54px}.board{min-height:240px}.over{gap:14px;padding:16px}.over .u{width:min(120px,17vh)}.over .stars3 svg{width:50px}
  .play{gap:14px;padding-bottom:18px}.bar{padding-top:12px;padding-bottom:6px}.tabs button{min-height:46px}
  .letter .glyph{height:47vh}.letter .info{gap:8px}.info .em{height:22vh}.info .em svg{height:20vh}.info .wd{font-size:44px}.info .sen{font-size:19px}
  .one{height:132px;width:190px;font-size:78px!important}.opt{min-height:88px}.play .ask{font-size:clamp(28px,3.4vw,46px)}.g-count .ask{font-size:clamp(44px,6vw,84px)}
  .room{padding-bottom:4vh}.room h1{font-size:clamp(32px,4.4vw,62px)}
 }
 @media(max-height:480px) and (orientation:landscape){
+ .over .mv{font-size:80px}.over .ring{width:80px;height:80px;font-size:40px}
+ .over{gap:9px}.over h2{font-size:34px}.over p{font-size:18px}.over .stars3 svg{width:34px}.over img[alt='My drawing']{max-height:24vh!important}.over .btns .big{min-height:46px;padding:4px 16px 0;font-size:18px}.over .start h2{font-size:96px}.start{gap:10px}.start img{width:76px;padding:7px}.over .start p{font-size:20px}
  .hero{margin-top:-58px}.hero h1{font-size:32px}.hero h1.joke{font-size:20px}.hero .big{min-height:56px;font-size:28px;min-width:190px}.hero .say{gap:10px}
  .tools button{height:46px;min-width:46px;font-size:20px;padding:3px 12px 0}.tools #snd svg{width:25px}
  .round{width:50px;height:50px}.round svg{width:27px}.count{height:46px;font-size:20px}.bar{padding-top:8px}
