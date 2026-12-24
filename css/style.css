@@ -156,6 +156,16 @@ svg{display:block}
 #fx i{position:absolute;width:16px;height:22px;border-radius:5px;animation:conf 1.5s cubic-bezier(.2,.6,.6,1) forwards}
 @keyframes conf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 
+.start{margin:auto;display:grid;justify-items:center;gap:clamp(18px,3.4vh,34px)}
+.start img{width:clamp(110px,11vw,150px);background:#fff;padding:12px 14px 10px;border-radius:22px}
+.over .start h2{display:flex;align-items:flex-end;font-size:clamp(96px,25vw,330px);line-height:.86;letter-spacing:-.02em}
+.start h2 span{display:block;animation:drop .6s cubic-bezier(.3,1.5,.5,1) backwards}
+.start h2 span:nth-child(2){animation-delay:.1s}.start h2 span:nth-child(3){animation-delay:.2s}.start h2 span:nth-child(4){animation-delay:.3s}.start h2 span:nth-child(5){animation-delay:.4s}
+.over .start h2 .u{width:.68em;height:auto;margin:0 .02em .1em;display:block}
+.over .start p{font-size:clamp(25px,3.5vw,46px);font-weight:700;line-height:1.15;max-width:20em}
+.start .big{font-size:clamp(28px,2.6vw,36px);min-height:84px;padding-inline:46px}
+@keyframes drop{from{transform:translateY(-60vh)}}
+@media(prefers-reduced-motion:reduce){.start h2 span{animation:none}}
 @media(max-width:760px){
  body{font-size:18px}
  .hero{display:block;min-height:660px}.hero .left{padding:20px 20px 0;gap:16px}.hero .logo{width:128px;padding:10px 12px;border-radius:20px}
