@@ -21,8 +21,19 @@ const synth=window.speechSynthesis;const loadV=()=>{voices=synth?synth.getVoices
 const vkey=v=>v.lang.replace('_','-').toLowerCase();
 const voiceFor=l=>voices.find(v=>vkey(v)===LANG[l].toLowerCase())||voices.find(v=>vkey(v).startsWith(l))||null;
 const hasVoice=l=>!!voiceFor(l);
-function hush(){if(synth)synth.cancel();$$('.u.talk').forEach(u=>u.classList.remove('talk'))}
-function say(t,l='en',o={}){hush();if(!synth||!S.sound||(l!=='en'&&voices.length&&!hasVoice(l))){o.end&&later(o.end,o.wait||1200);return false}
+/* recorded voice: packs in /voice add {text:[base64 mp3, word start times]} to VO; the device voice is only a fallback */
+const VO=window.VO=window.VO||{},vbuf={};let vtok=0,vsrc=null;const vfind=(t,l)=>VO[l+'|'+t];
+function packs(...n){n.forEach(k=>{if(document.getElementById('vo-'+k))return;const s=document.createElement('script');s.id='vo-'+k;s.src='voice/'+k+'.js';document.head.append(s)})}
+const packReady=n=>new Promise(r=>{const s=document.getElementById('vo-'+n);if(!s||window.VOK&&VOK[n])return r();s.addEventListener('load',r);s.addEventListener('error',r);setTimeout(r,6000)});
+function vdecode(k){return vbuf[k]=vbuf[k]||new Promise((ok,no)=>{const b=atob(VO[k][0]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);audio().decodeAudioData(u.buffer,ok,no)})}
+function playVoice(ts,l,o){const tok=++vtok,ks=ts.map(t=>l+'|'+t);let i=0;
+ const fin=()=>{$$('.u.talk').forEach(u=>u.classList.remove('talk'));o.end&&o.end()};
+ (function nx(){if(tok!==vtok)return;if(i===ks.length)return fin();const k=ks[i++];vdecode(k).then(b=>{if(tok!==vtok)return;const a=audio(),s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=1.25;s.connect(g).connect(a.destination);vsrc=s;$$('.u').forEach(u=>u.classList.add('talk'));
+  const w=VO[k][1],t0=a.currentTime;if(o.only!=null&&w){const from=w[o.only],to=w[o.only+1]||b.duration;s.onended=fin;s.start(0,Math.max(0,from-.03),to-from+.03);return}
+  s.onended=()=>{if(tok===vtok)setTimeout(nx,120)};s.start();if(o.word&&w){let q=-1;const tick=()=>{if(tok!==vtok||vsrc!==s)return;let n=0;const t=a.currentTime-t0;while(n<w.length&&w[n]<=t)n++;if(n-1!==q){q=n-1;q>=0&&o.word(q)}if(n<w.length)setTimeout(tick,50)};tick()}
+ }).catch(()=>nx())})();return true}
+function hush(){vtok++;if(vsrc){try{vsrc.onended=null;vsrc.stop()}catch(e){}vsrc=null}if(synth)synth.cancel();$$('.u.talk').forEach(u=>u.classList.remove('talk'))}
+function say(t,l='en',o={}){hush();const ts=[].concat(t);if(S.sound&&ts.every(x=>vfind(x,l)))return playVoice(ts,l,o);t=ts.join(' ');o.word=null;if(!synth||!S.sound||(l!=='en'&&voices.length&&!hasVoice(l))){o.end&&later(o.end,o.wait||1200);return false}
  const m=new SpeechSynthesisUtterance(t);m.lang=LANG[l];const v=voiceFor(l);if(v)m.voice=v;m.rate=o.rate||.85;m.pitch=1.1;
  let over=false;const fin=()=>{if(over)return;over=true;$$('.u.talk').forEach(u=>u.classList.remove('talk'));o.end&&o.end()};
  m.onstart=()=>$$('.u').forEach(u=>u.classList.add('talk'));m.onend=fin;m.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')fin();else over=true};m.onboundary=e=>o.word&&o.word(e.charIndex);

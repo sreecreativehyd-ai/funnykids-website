@@ -5,11 +5,11 @@ const starsFor=(miss,n)=>miss<=n*.15?3:miss<=n*.6?2:1;
 /* ---------- letters: English, Telugu, Hindi ---------- */
 function letters(L,l,el){
  let i=0,mode='learn';const nm=L.map(x=>x[0]);S.got[l]=S.got[l]||[];
- const speak=()=>{const x=L[i];l==='en'?say(`${x[0]}. ${x[0]} is for ${x[1]}.`,'en'):say(`${x[0]}. ${x[1]}`,l,{rate:.7})};
+ const speak=()=>{const x=L[i];l==='en'?say(`${x[0]}. ${x[0]} is for ${x[1]}. ${x[3]}`,'en'):say(`${x[0]}. ${x[1]}.`,l,{rate:.7})};
  function shell(){el.innerHTML=`<div class="tabs">${[['learn','Look and trace'],['find','Find the letter']].map(t=>`<button data-m="${t[0]}" class="${mode===t[0]?'on':''}">${t[1]}</button>`).join('')}</div><div id="lb" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:20px"></div>`;
   $$('[data-m]',el).forEach(b=>b.onclick=()=>{mode=b.dataset.m;fx.tap();shell()});mode==='learn'?learn():find()}
  function learn(){const x=L[i],lb=$('#lb',el);
-  lb.innerHTML=`<div class="letter"><div class="glyph"><canvas aria-label="Trace ${x[0]} with your finger"></canvas></div><div class="info"><div class="em">${x[2]}</div><div class="wd">${x[1]}</div><div class="sen">${l==='en'?x[3]:x[3]+(hasVoice(l)?'':'. This device has no '+(l==='te'?'Telugu':'Hindi')+' voice, so read it together!')}</div><div class="btns"><button class="big" id="hear">Hear it</button><button class="big w" id="wipe">Wipe</button><button class="big ${l==='te'?'c':'y'}" id="nx">Next</button></div></div></div><div class="strip">${nm.map((n,k)=>`<button data-i="${k}" class="${S.got[l].includes(n)?'got':''} ${k===i?'on':''}">${n}</button>`).join('')}</div>`;
+  lb.innerHTML=`<div class="letter"><div class="glyph"><canvas aria-label="Trace ${x[0]} with your finger"></canvas></div><div class="info"><div class="em">${x[2]}</div><div class="wd">${x[1]}</div><div class="sen">${l==='en'?x[3]:x[3]+''}</div><div class="btns"><button class="big" id="hear">Hear it</button><button class="big w" id="wipe">Wipe</button><button class="big ${l==='te'?'c':'y'}" id="nx">Next</button></div></div></div><div class="strip">${nm.map((n,k)=>`<button data-i="${k}" class="${S.got[l].includes(n)?'got':''} ${k===i?'on':''}">${n}</button>`).join('')}</div>`;
   $('#hear',lb).onclick=()=>{speak();$('.em',lb).animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(6deg)'},{transform:'scale(1)'}],500)};
   $('#nx',lb).onclick=()=>{i=(i+1)%L.length;learn();speak()};
   $$('[data-i]',lb).forEach(b=>b.onclick=()=>{i=+b.dataset.i;learn();speak()});
@@ -18,7 +18,7 @@ function letters(L,l,el){
  let q=0,miss=0,pool=[];
  function find(){if(q===0){pool=shuffle(L).slice(0,8);miss=0}
   const x=pool[q],o=shuffle([x,...shuffle(L.filter(y=>y[0]!==x[0])).slice(0,lvl()===1?2:3)]),lb=$('#lb',el);let bad=false;
-  const ask=()=>say(l==='en'?`Find ${x[0]}. ${x[0]} for ${x[1]}.`:`${x[0]}. ${x[1]}`,l,{rate:.75});
+  const ask=()=>say(l==='en'?`Find the letter ${x[0]}.`:`${x[0]}. ${x[1]}.`,l,{rate:.75});
   lb.innerHTML=steps(8,q)+`<div class="things" style="font-size:110px">${x[2]}</div><div class="ask">${l==='en'?`Which letter ${x[1].startsWith(x[0])?'starts':'ends'} <u>${x[1]}</u>?`.replace('ends <u>Box','is at the end of <u>Box'):x[1]}</div><button class="big w" id="again">Hear it</button><div class="opts">${o.map(y=>`<button class="opt">${y[0]}</button>`).join('')}</div>`;
   $('#again',lb).onclick=ask;ask();
   $$('.opt',lb).forEach((b,k)=>b.onclick=()=>{if(b.disabled)return;if(o[k]===x){$$('.opt',lb).forEach(z=>z.disabled=true);b.classList.add('ok');fx.ok();later(()=>{q++;if(q===8){q=0;finish(starsFor(miss,8))}else find()},900)}else{b.disabled=true;b.classList.add('no');fx.no();if(!bad){bad=true;miss++}}})}
@@ -41,30 +41,30 @@ function tracer(cv,ch,done){
 
 /* ---------- counting balloons ---------- */
 function sum(){const v=lvl();if(v===1){const n=1+rnd(6),e=pick(['🍎','🐥','⭐','🍓','🐞','🚗']);return{h:`<div class="things">${Array(n).fill(e).join(' ')}</div>`,q:'How many?',a:n,s:'How many can you count?',m:9}}
- if(v===2){const a=1+rnd(9),b=1+rnd(9);if(Math.random()<.6)return{h:'',q:`${a} + ${b}`,a:a+b,s:`${a} plus ${b}`,m:18};const x=Math.max(a,b),y=Math.min(a,b);return{h:'',q:`${x} − ${y}`,a:x-y,s:`${x} take away ${y}`,m:12}}
- const t=rnd(3);if(t===0){const a=2+rnd(8),b=2+rnd(9);return{h:'',q:`${a} × ${b}`,a:a*b,s:`${a} times ${b}`,m:90}}if(t===1){const a=12+rnd(50),b=8+rnd(35);return{h:'',q:`${a} + ${b}`,a:a+b,s:`${a} plus ${b}`,m:110}}const b=2+rnd(8),q=2+rnd(8);return{h:'',q:`${b*q} ÷ ${b}`,a:q,s:`${b*q} divided by ${b}`,m:15}}
+ if(v===2){const a=1+rnd(9),b=1+rnd(9);if(Math.random()<.6)return{h:'',q:`${a} + ${b}`,a:a+b,s:`What is ${a} plus ${b}?`,m:18};const x=Math.max(a,b),y=Math.min(a,b);return{h:'',q:`${x} − ${y}`,a:x-y,s:`What is ${x} take away ${y}?`,m:12}}
+ const t=rnd(3);if(t===0){const a=2+rnd(8),b=2+rnd(9);return{h:'',q:`${a} × ${b}`,a:a*b,s:'Can you work this one out?',m:90}}if(t===1){const a=12+rnd(50),b=8+rnd(35);return{h:'',q:`${a} + ${b}`,a:a+b,s:'Take your time. What is the answer?',m:110}}const b=2+rnd(8),q=2+rnd(8);return{h:'',q:`${b*q} ÷ ${b}`,a:q,s:'Here is a tricky one!',m:15}}
 function count(el){let q=0,miss=0;const T=8;
  (function round(){const x=sum(),set=new Set([x.a]);while(set.size<(lvl()===1?3:4)){const d=x.a+pick([-3,-2,-1,1,2,3,x.a>20?10:4]);if(d>=0&&d<=x.m)set.add(d)}const o=shuffle([...set]);let ok=false,bad=false;
   el.innerHTML=steps(T,q)+x.h+`<div class="ask">${x.q}</div><div class="sky">${o.map((n,k)=>`<button class="balloon" aria-label="${n}" style="left:${4+k*(92/o.length)+rnd(5)}%;animation-duration:${3+rnd(3)}s,${2+rnd(2)}s;--up:${22+rnd(26)}%"><svg viewBox="0 0 120 170"><path d="M60 136q10 16 0 34" stroke="#3F1A4F" stroke-width="4" fill="none"/><path fill="${['#FF5F3C','#3F1A4F','#3D6BFF','#C2367F'][k]}" d="M60 2c36 0 58 26 58 60 0 38-32 66-51 72l5 9H48l5-9C34 128 2 100 2 62 2 28 24 2 60 2z"/></svg><span>${n}</span></button>`).join('')}</div>`;
-  say(x.s);$$('.balloon',el).forEach((b,k)=>b.onclick=()=>{if(ok)return;if(o[k]===x.a){ok=true;fx.pop();fx.ok();confetti(16);b.style.visibility='hidden';$('.ask',el).textContent=x.q==='How many?'?`${x.a}!`:`${x.q} = ${x.a}`;say(String(x.a));later(()=>{q++;q===T?finish(starsFor(miss,T)):round()},1300)}else{fx.no();if(!bad){bad=true;miss++}b.style.opacity=.3;b.disabled=true}})})()}
+  say(x.s);$$('.balloon',el).forEach((b,k)=>b.onclick=()=>{if(ok)return;if(o[k]===x.a){ok=true;fx.pop();fx.ok();confetti(16);b.style.visibility='hidden';$('.ask',el).textContent=x.q==='How many?'?`${x.a}!`:`${x.q} = ${x.a}`;say(x.a<19?`Yes! The answer is ${x.a}.`:'Yes! You got it!');later(()=>{q++;q===T?finish(starsFor(miss,T)):round()},1300)}else{fx.no();if(!bad){bad=true;miss++}b.style.opacity=.3;b.disabled=true}})})()}
 
 /* ---------- quiz with a reason after every answer ---------- */
 function quiz(el){S.seen.q=S.seen.q||[];const P=QUIZ.map((x,i)=>[...x,i]).filter(x=>x[0]===lvl()||(lvl()>1&&x[0]===lvl()-1));let fresh=P.filter(x=>!S.seen.q.includes(x[5]));if(fresh.length<6){S.seen.q=S.seen.q.filter(i=>!P.some(p=>p[5]===i));fresh=P}
  const Q=shuffle(fresh).slice(0,6);let i=0,miss=0;(function go(){const x=Q[i];let bad=false;const o=shuffle(x[2].map((t,k)=>({t,k})));
- el.innerHTML=steps(6,i)+`<div class="ask">${x[1]}</div><div class="opts">${o.map(a=>`<button class="opt">${a.t}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;say(clean(x[1])+'. '+o.map(a=>clean(a.t)).filter(Boolean).join('. '));
+ el.innerHTML=steps(6,i)+`<div class="ask">${x[1]}</div><div class="opts">${o.map(a=>`<button class="opt">${a.t}</button>`).join('')}</div><div class="why" aria-live="polite"></div>`;say(quizLine(x));
  $$('.opt',el).forEach((b,k)=>b.onclick=()=>{if(o[k].k===x[3]){$$('.opt',el).forEach(z=>z.disabled=true);b.classList.add('ok');fx.ok();S.seen.q.push(x[5]);save();$('.why',el).innerHTML=uSvg()+`<span>${x[4]}</span><button class="big w">Next</button>`;say(x[4]);$('.why button',el).onclick=()=>{i++;i===6?finish(starsFor(miss,6)):go()}}else{b.disabled=true;b.classList.add('no');fx.no();if(!bad){bad=true;miss++}$('.why',el).innerHTML=uSvg()+'<span>Not that one. Have another think!</span>'}})})()}
 
 /* ---------- memory ---------- */
 function memory(el){const n=[0,4,6,8][lvl()],words=lvl()>1;const src=shuffle(words?[...WORDS[1],...WORDS[2],...WORDS[3].slice(0,8)]:WORDS[1].concat(WORDS[2])).slice(0,n);let open=[],got=0,tries=0,lock=false;
  const deck=shuffle(src.flatMap((w,i)=>[{i,f:w[1],w:w[0]},{i,f:words?w[0]:w[1],w:w[0],x:words}]));
  el.innerHTML=`<div class="ask" style="font-size:32px">${words?'Match the picture with its word':'Find two that are the same'}</div><div class="cards" style="grid-template-columns:repeat(4,1fr);max-width:${n===4?720:760}px">${deck.map((c,k)=>`<button class="card ${c.x?'txt':''}" aria-label="Card ${k+1}">${uSvg()}<span>${c.f}</span></button>`).join('')}</div>`;
- $$('.card',el).forEach((b,k)=>b.onclick=()=>{if(lock||b.classList.contains('up'))return;b.classList.add('up');fx.tap();open.push(k);if(open.length<2)return;tries++;const[p,q]=open;open=[];if(deck[p].i===deck[q].i){[p,q].forEach(z=>$$('.card',el)[z].classList.add('got'));fx.ok();say(deck[p].w.toLowerCase());if(++got===n)later(()=>finish(tries<=n*1.6?3:tries<=n*2.4?2:1),1000)}else{lock=true;later(()=>{[p,q].forEach(z=>$$('.card',el)[z].classList.remove('up'));lock=false},900)}})}
+ $$('.card',el).forEach((b,k)=>b.onclick=()=>{if(lock||b.classList.contains('up'))return;b.classList.add('up');fx.tap();open.push(k);if(open.length<2)return;tries++;const[p,q]=open;open=[];if(deck[p].i===deck[q].i){[p,q].forEach(z=>$$('.card',el)[z].classList.add('got'));fx.ok();say(`Yes! The word is ${deck[p].w.toLowerCase()}.`);if(++got===n)later(()=>finish(tries<=n*1.6?3:tries<=n*2.4?2:1),1000)}else{lock=true;later(()=>{[p,q].forEach(z=>$$('.card',el)[z].classList.remove('up'));lock=false},900)}})}
 
 /* ---------- spelling ---------- */
 function spell(el){const W=shuffle(WORDS[lvl()]).slice(0,5);let i=0,miss=0;(function go(){const[w,e]=W[i];let p=0;const extra=lvl()===1?[]:shuffle([...'AEIOSTRNLM'].filter(c=>!w.includes(c))).slice(0,2);const t=shuffle([...w,...extra]);
  el.innerHTML=steps(5,i)+`<button class="things" id="pic" style="font-size:clamp(100px,16vw,180px)" aria-label="Hear the word">${e}</button><div class="slots">${[...w].map(()=>'<div class="slot"></div>').join('')}</div><div class="tilesrow">${t.map(c=>`<button class="lt">${c}</button>`).join('')}</div>`;
- const ask=()=>say(w.toLowerCase(),'en',{rate:.7});ask();$('#pic',el).onclick=ask;
- $$('.lt',el).forEach((b,k)=>b.onclick=()=>{if(p>=w.length)return;if(t[k]===w[p]){const s=$$('.slot',el)[p];s.textContent=t[k];s.classList.add('f');b.classList.add('gone');tone(440+p*70,0,.2);p++;if(p===w.length){fx.ok();confetti(18);say(w.toLowerCase()+'!');later(()=>{i++;i===5?finish(starsFor(miss,8)):go()},1500)}}else{miss++;fx.no();b.animate([{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260});if(miss%3===0)say(`${w[p]}. Find ${w[p]}.`)}})})()}
+ const ask=()=>say(`Can you spell ${w.toLowerCase()}?`,'en',{rate:.7});ask();$('#pic',el).onclick=ask;
+ $$('.lt',el).forEach((b,k)=>b.onclick=()=>{if(p>=w.length)return;if(t[k]===w[p]){const s=$$('.slot',el)[p];s.textContent=t[k];s.classList.add('f');b.classList.add('gone');tone(440+p*70,0,.2);p++;if(p===w.length){fx.ok();confetti(18);say(`Yes! The word is ${w.toLowerCase()}.`);later(()=>{i++;i===5?finish(starsFor(miss,8)):go()},1500)}}else{miss++;fx.no();b.animate([{transform:'translateX(-9px)'},{transform:'translateX(9px)'},{transform:'none'}],{duration:260});if(miss%3===0)say(`Find the letter ${w[p]}.`)}})})()}
 
 /* ---------- puzzles: patterns, odd one out, shadows ---------- */
 function puzzle(el){const T=7;let i=0,miss=0;const E=['🍎','🍌','🍇','⭐','🌙','🐸','🐥','🦋','🚗','⚽','🌸','🐟'],G=[['🍎','🍌','🍇','🍉','🍓','🥭'],['🐶','🐱','🐘','🦁','🐸','🐯'],['🚗','🚌','🚂','🚁','⛵','✈️'],['👕','👟','🧢','🧦','👗','🧤']],SH=['🐘','🦒','🐢','🦋','🚁','🌵','🐫','🦖','🎸','🚲','☂️','🦀','🐇','🪁'];
@@ -82,8 +82,8 @@ function story(el){const st=el.closest('.stage');st.classList.remove('dark');st.
  $$('.bookc',el).forEach(b=>b.onclick=()=>{fx.tap();open(STORIES[b.dataset.i])});
  function open(s){el.style.padding='';st.style.setProperty('--bg',s.c);st.classList.toggle('dark',s.id==='star');let id='a';(function pg(){const p=s.p[id],l=storyLang,t=p[l];let n=0;const w=t.split(' ').map(x=>{const r={x,at:n};n+=x.length+1;return r});
   el.innerHTML=`<div class="tabs"><button data-l="en" class="${l==='en'?'on':''}" style="color:#3F1A4F">English</button><button data-l="te" class="${l==='te'?'on':''}" style="color:#3F1A4F">తెలుగు</button></div><div class="page"><div class="scene">${p.s}</div><div class="tx">${w.map(x=>`<span>${x.x}</span>`).join(' ')}</div></div><div class="btns"><button class="big w" id="rd">${l==='te'?'చదివి వినిపించు':'Read to me'}</button>${p.ch?p.ch.map((c,i)=>`<button class="big c" data-c="${i}">${c[2]} ${l==='te'?c[3]:c[0]}</button>`).join(''):p.n?'<button class="big c" id="nx">'+(l==='te'?'తర్వాత పేజీ':'Turn the page')+'</button>':'<button class="big c" id="end">'+(l==='te'?'కథ అయిపోయింది':'The end')+'</button>'}</div>`;
-  const sp=$$('.tx span',el),rd=()=>say(t,l,{rate:.8,word:c=>{let k=0;w.forEach((x,i)=>{if(x.at<=c)k=i});sp.forEach((e,i)=>e.classList.toggle('hi',i===k))},end:()=>sp.forEach(e=>e.classList.remove('hi'))});rd();
-  sp.forEach((e,i)=>e.onclick=()=>{sp.forEach(z=>z.classList.remove('hi'));e.classList.add('hi');say(clean(w[i].x),l,{rate:.7})});$('#rd',el).onclick=rd;
+  const sp=$$('.tx span',el),rd=()=>say(t,l,{rate:.8,word:k=>sp.forEach((e,i)=>e.classList.toggle('hi',i===k)),end:()=>sp.forEach(e=>e.classList.remove('hi'))});rd();
+  sp.forEach((e,i)=>e.onclick=()=>{sp.forEach(z=>z.classList.remove('hi'));e.classList.add('hi');say(t,l,{only:i})});$('#rd',el).onclick=rd;
   $$('[data-l]',el).forEach(b=>b.onclick=()=>{storyLang=b.dataset.l;pg()});$$('[data-c]',el).forEach(b=>b.onclick=()=>{fx.tap();id=p.ch[b.dataset.c][1];pg()});
   if(p.n)$('#nx',el).onclick=()=>{fx.tap();id=p.n;pg()};if($('#end',el))$('#end',el).onclick=()=>finish(3,'What did you like best? Tell somebody at home!')})()}}
 

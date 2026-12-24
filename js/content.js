@@ -48,6 +48,7 @@ const QUIZ=[
 [3,'How many continents are there?',['5','7','9'],1,'Asia, Africa, North America, South America, Antarctica, Europe and Australia.'],
 [3,'Where should an empty bottle go?',['🌊 River','♻️ Recycling bin','🛣️ Road'],1,'A recycled bottle can become something new.']];
 
+const quizLine=x=>{const o=x[2].map(a=>a.replace(/[^\p{L}\p{M}\p{N}\s.,!?'"-]/gu,'').trim()).filter(Boolean);return x[1]+(o.length?' '+o.slice(0,-1).join(', ')+', or '+o[o.length-1]+'?':'')};
 const WOW=[
 ['🌈','How is a rainbow made?','Sunlight looks white, but it is really many colours. Raindrops split it and show them all.','Stand with the sun behind you after rain and look up.'],
 ['🐙','How many hearts does an octopus have?','Three! Its blood is blue, too.','Put a hand on your chest. Can you count your heartbeats?'],
