@@ -31,7 +31,11 @@ app.innerHTML=`<main><section class="hero"><div class="left"><img class="logo" s
 const bub=$('.bubble'),m=$('.mascot'),u=$('.u',m);let j=-1;
 m.onclick=()=>{u.classList.remove('hop');void u.offsetWidth;u.classList.add('hop');fx.pop();j=(j<0?rnd(JOKES.length):j+1)%JOKES.length;const[a,b]=JOKES[j];bub.textContent=a;const pun=()=>{if(bub.isConnected&&bub.textContent===a){bub.textContent=b;fx.ok();say(b)}};say(a,'en',{end:()=>later(pun,700)})||later(pun,2600)};
 $('#sup').onclick=()=>{const k=pick(Object.keys(ACT).filter(z=>z!=='world'));go('#'+k)};$('#wd').onclick=()=>go('#world');$('#snd').onclick=e=>{S.sound=!S.sound;save();if(!S.sound)hush();e.currentTarget.textContent=S.sound?'🔊':'🔇'};$('#gr').onclick=gate;$$('[data-go]').forEach(b=>b.onclick=()=>{fx.tap();go('#'+b.dataset.go)});
-if(!S.age)ageAsk()}
+if(!opened)intro()}
+
+/* start page: shown once each time the site is opened */
+let opened=false;
+function intro(){opened=true;const L=c=>`<span>${c}</span>`;const l=layer(`<div class="start"><img src="img/logo.svg" alt="Funny Kids"><h2 aria-label="Junnu">${L('J')}${L(uSvg('look'))}${L('n')}${L('n')}${L('u')}</h2><p>Smart games that transform little minds</p><button class="big y">Let us play!</button></div>`,'t');$('button',l).onclick=()=>{closeLayer();if(S.age){fx.win();confetti();say('Hello! Let us play!')}else{fx.tap();ageAsk()}}}
 
 function ageAsk(){const l=layer(`${uSvg('look')}<h2>Hello! How old are you?</h2><div class="btns">${[[1,'3 or 4'],[2,'5 or 6'],[3,'7 or 8']].map(a=>`<button class="big w" data-a="${a[0]}" style="font-size:34px;min-height:92px">${a[1]}</button>`).join('')}</div>`,'t');$$('[data-a]',l).forEach(b=>b.onclick=()=>{S.age=+b.dataset.a;save();fx.win();confetti();closeLayer();say('Hello! I am so happy you are here. Let us play!')})}
 
@@ -57,5 +61,5 @@ const l=layer(`<div class="set"><div style="display:flex;justify-content:space-b
 <button class="link" id="rs" style="justify-self:start">Erase all progress</button></div>`,'wh');$('#cx').onclick=()=>{closeLayer();route()};
 [['ag','age'],['br','brk']].forEach(([i,k])=>$$('#'+i+' button').forEach(b=>b.onclick=()=>{S[k]=+b.dataset.v;used=0;due=false;save();$$('#'+i+' button').forEach(z=>z.classList.toggle('on',z===b))}));let sure=false;$('#rs').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to erase stars, stickers and progress';return}localStorage.removeItem(KEY);location.hash='';location.reload()}}
 
-function route(){closeLayer();if(due)return brk();const k=location.hash.slice(1);ACT[k]?run(k):home()}
+function route(){closeLayer();if(ACT[location.hash.slice(1)])opened=true;if(due)return brk();const k=location.hash.slice(1);ACT[k]?run(k):home()}
 addEventListener('hashchange',route);route();
