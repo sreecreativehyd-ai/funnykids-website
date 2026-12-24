@@ -11,12 +11,12 @@ memory:['Memory','blue',memory,'Thinking','think'],
 puzzle:['Puzzles','blue',puzzle,'Thinking','think'],
 wow:['Wow!','blue',wow,'Thinking','think'],
 story:['Stories','orange',story,'Reading',''],
-music:['Music','pink',music,'Creating','play'],
-draw:['Drawing','pink',draw,'Creating','play'],
+music:['Music','pink',music,'Creating',''],
+draw:['Paint','teal',draw,'Creating',''],
 move:['Move','green',move,'Body',''],
 world:['My World','violet',world,'','']};
-/* the five doors on the home page; a door opens a room of games, or one game directly */
-const ROOM={letters:['Letters','coral'],think:['Think','blue'],story:['Stories','orange'],play:['Music','pink','Music and Drawing'],move:['Move','green']};
+/* the six doors on the home page; a door opens a room of games, or one game directly */
+const ROOM={letters:['Letters','coral'],think:['Think','blue'],story:['Stories','orange'],draw:['Paint','teal'],music:['Music','pink'],move:['Move','green']};
 const inRoom=k=>Object.keys(ACT).filter(z=>ACT[z][4]===k);let cur=null;
 const app=$('#app'),go=h=>{location.hash===h?route():location.hash=h};
 
@@ -40,7 +40,7 @@ $('#go').onclick=()=>{fx.tap();go('#'+nextUp())};$('#wd').onclick=()=>go('#world
 if(!opened)intro()}
 
 const shell=(h,t,body)=>`<main class="stage" style="${tones(h)}">${scene()}<header class="bar"><button class="round" aria-label="Back">${homeSvg}</button><h1>${t}</h1><div class="count" aria-label="Stars">${starSvg}<span class="nstars">${S.stars}</span></div></header>${body}</main>`;
-function room(k){sweep();cur=null;const r=ROOM[k],t=r[2]||r[0];document.title=t+' - Funny Kids';
+function room(k){sweep();cur=null;const r=ROOM[k],t=r[0];document.title=t+' - Funny Kids';
 app.innerHTML=shell(r[1],'',`<section class="play room"><h1>${t}</h1><div class="shelf n${inRoom(k).length}">${inRoom(k).map(z=>`<button class="doorc tap" data-go="${z}"><span class="art">${CARD[z]()}</span><b>${ACT[z][0]}</b></button>`).join('')}</div></section>`);
 $('.round').onclick=()=>go('#');$$('[data-go]').forEach(b=>b.onclick=()=>{fx.tap();go('#'+b.dataset.go)});scrollTo(0,0)}
 
@@ -54,8 +54,8 @@ const PACK={abc:['abc'],telugu:['telugu'],hindi:['hindi'],count:['count'],quiz:[
 function run(k){sweep();cur=k;packs(...(PACK[k]||[]));const a=ACT[k];document.title=a[0]+' - Funny Kids';app.innerHTML=shell(a[1],a[0],'<section class="play g-'+k+'"></section>');$('.round').onclick=()=>go('#'+a[4]);scrollTo(0,0);const el=$('.play');Promise.all((PACK[k]||[]).map(packReady)).then(()=>{if(el.isConnected)a[2](el)})}
 
 /* the end of one game always opens the door to the next one */
-function finish(st,msg,extra=''){const k=cur;hush();mark(k,st);const before=S.eggs;addStars(st);const eg=S.eggs>before;fx.win();confetti(60);const left=missions().filter(z=>!S.done.includes(z)),same=ACT[k][3],opts=Object.keys(ACT).filter(z=>z!==k&&z!=='world'&&ACT[z][3]!==same);const nx=left[0]||opts.sort((a,b)=>(S.plays[a]||0)-(S.plays[b]||0))[0];
-const h=pick(['Hooray!','You did it!','Super work!','Wonderful!']);const l=layer(`${uSvg('hop')}<h2>${h}</h2><div class="stars3">${Array(st).fill(0).map((_,i)=>starSvg.replace('class="star"',`style="animation-delay:${i*.18}s"`)).join('')}</div><p>${msg||(st===3?'You really thought about that.':'You kept trying. That is how brains grow!')}</p><div class="btns">${eg?'<button class="big" data-x="egg">Open your egg!</button>':''}<button class="big ${eg?'w':''}" data-x="nx">Next: ${ACT[nx][0]}</button><button class="big w" data-x="re">Play again</button>${extra}<button class="link" data-x="hm">Home</button></div>`,'t');say(msg?[h,msg]:h);
+function finish(st,msg,extra='',show=''){const k=cur;hush();mark(k,st);const before=S.eggs;addStars(st);const eg=S.eggs>before;fx.win();confetti(60);const left=missions().filter(z=>!S.done.includes(z)),same=ACT[k][3],opts=Object.keys(ACT).filter(z=>z!==k&&z!=='world'&&ACT[z][3]!==same);const nx=left[0]||opts.sort((a,b)=>(S.plays[a]||0)-(S.plays[b]||0))[0];
+const h=pick(['Hooray!','You did it!','Super work!','Wonderful!']);const l=layer(`${uSvg('hop')}<h2>${h}</h2><div class="stars3">${Array(st).fill(0).map((_,i)=>starSvg.replace('class="star"',`style="animation-delay:${i*.18}s"`)).join('')}</div><p>${msg||(st===3?'You really thought about that.':'You kept trying. That is how brains grow!')}</p>${show}<div class="btns">${eg?'<button class="big" data-x="egg">Open your egg!</button>':''}<button class="big ${eg?'w':''}" data-x="nx">Next: ${ACT[nx][0]}</button><button class="big w" data-x="re">Play again</button>${extra}<button class="link" data-x="hm">Home</button></div>`,'t');say(msg?[h,msg]:h);
 $$('[data-x]',l).forEach(b=>b.onclick=()=>{const x=b.dataset.x;closeLayer();x==='nx'?go('#'+nx):x==='re'?run(k):x==='egg'?hatch(()=>go('#world')):go('#')})}
 
 /* screen break: counted only while the page is in view */

@@ -6,6 +6,7 @@ coral:['#FFECE8','#FFCAC1','#FF9D92','#FC6F61','#E64246','#C31F3E','#8F0D35'],
 blue:['#DFF3FF','#ACE1FF','#68C5FF','#00A6F6','#007CCA','#004D83','#002F51'],
 orange:['#FFF1DA','#FFD9A7','#FFBF6E','#FF9D36','#F4741E','#DF481A','#9A1C2E'],
 pink:['#FFEBF3','#FFC8DD','#FD9BC2','#F167A4','#D83E87','#B21D68','#801149'],
+teal:['#DAF7F8','#9DE9ED','#32D2DA','#00B8C3','#008E9A','#005962','#00373C'],
 green:['#DFF7EB','#ABE9CD','#60D4A7','#00BA81','#00915B','#005B36','#003820']};
 const tones=h=>HUE[h].map((c,i)=>`--r${i}:${c}`).join(';');
 /* hills and bushes behind every screen; the colours come from the room */
@@ -26,7 +27,8 @@ const DOOR={
 letters:()=>pic('0 0 208 212',cut(P_A,face(100,82,.95))),
 think:()=>pic('0 0 208 212',cut('<circle cx="100" cy="102" r="92"/>',`<text x="100" y="98" text-anchor="middle" font-size="78" font-weight="800" fill="${INK}">123</text>${face(100,126,.78)}`)),
 story:()=>pic('0 0 246 206',cut(P_BOOK,`<path d="M120 48v138" stroke="var(--r1)" stroke-width="6"/>${face(120,96,1.1)}`)),
-play:()=>pic('10 0 192 204',cut(P_NOTE,face(64,146,.68))),
+music:()=>pic('10 0 192 204',cut(P_NOTE,face(64,146,.68))),
+draw:()=>pic('4 0 200 208',cut('<path transform="rotate(20 100 100)" d="M62 62L92 10q8-12 16 0l30 52v136H62z"/>',`<g transform="rotate(20 100 100)"><path fill="var(--r5)" d="M62 80h76v12H62z"/>${face(100,118,.95)}</g>`)),
 move:()=>pic('-8 34 238 160',`<g fill="var(--r1)">${P_FROG.replaceAll('ry="15"','ry="15" fill="var(--r4)"')}</g><circle cx="68" cy="70" r="18" fill="#fff"/><circle cx="152" cy="70" r="18" fill="#fff"/><circle cx="71" cy="71" r="10.500" fill="${INK}"/><circle cx="155" cy="71" r="10.500" fill="${INK}"/><path fill="${INK}" d="M66 118Q110 134 154 118Q150 164 110 164T66 118z"/><path fill="#FF7A78" d="M88 154Q110 138 132 154Q124 164 110 164T88 154z"/>`)};
 /* art on the cards inside a room */
 const CARD={
@@ -35,9 +37,7 @@ count:()=>pic('0 0 200 212',`<path d="M100 168q10 14 0 34" stroke="${INK}" strok
 quiz:()=>word('?',1.1),
 memory:()=>pic('0 0 208 206',cut('<rect x="10" y="30" width="96" height="136" rx="20" transform="rotate(-10 58 98)"/>')+`<g transform="rotate(8 140 104)"><rect x="98" y="35" width="96" height="136" rx="20" fill="var(--r5)"/><rect x="90" y="26" width="96" height="136" rx="20" fill="${YEL}"/></g>${face(138,82,.9)}`),
 puzzle:()=>pic('0 0 208 208',cut('<path d="M22 62h48c-14-34 8-50 28-50s42 16 28 50h52v50c34-14 42 8 42 26s-8 42-42 28v40H22z" transform="scale(.86) translate(-4 4)"/>',face(82,104,1.1))),
-wow:()=>pic('0 0 220 212',cut('<path stroke-width="22" stroke-linejoin="round" d="M108 22l25 51 57 8-41 40 10 57-51-27-51 27 10-57-41-40 57-8z"/>',face(108,94,.95))),
-music:()=>pic('10 0 192 204',cut(P_NOTE,face(64,146,.68))),
-draw:()=>pic('10 0 190 208',cut('<path transform="rotate(20 100 100)" d="M62 62L92 10q8-12 16 0l30 52v136H62z"/>',`<g transform="rotate(20 100 100)"><path fill="var(--r5)" d="M62 80h76v12H62z"/>${face(100,118,.95)}</g>`))};
+wow:()=>pic('0 0 220 212',cut('<path stroke-width="22" stroke-linejoin="round" d="M108 22l25 51 57 8-41 40 10 57-51-27-51 27 10-57-41-40 57-8z"/>',face(108,94,.95)))};
 /* the balloon used in the sums game */
 const balloonSvg=h=>`<svg viewBox="-84 -96 168 292" aria-hidden="true"><path d="M0 92q16 44-4 100" stroke="${INK}" stroke-width="4" fill="none"/><path fill="${HUE[h][3]}" d="M0-92c54 0 80 38 80 84 0 52-42 88-68 96l8 16h-40l8-16c-26-8-68-44-68-96 0-46 26-84 80-84z"/><path fill="${HUE[h][4]}" d="M34-84c30 14 46 42 46 76 0 52-42 88-68 96l8 16H0C44 60 62-20 34-84z"/><path d="M-50-28q4-28 26-38" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/></svg>`;
 /* అమ్మ has her own picture */

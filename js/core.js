@@ -11,7 +11,11 @@ let bin=[];const later=(f,ms)=>{const t=setTimeout(f,ms);bin.push(()=>clearTimeo
 const sweep=()=>{bin.forEach(f=>f());bin=[];hush()};
 
 /* sound effects made in the browser, no files */
-let ac;const audio=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac};
+let ac;const audio=()=>{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{});return ac};
+/* phones: play even when the ring switch is on silent, wake the sound on the first touch, and again after a call or another app */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+['pointerdown','touchend','keydown'].forEach(e=>addEventListener(e,()=>{if(!ac||ac.state!=='running')audio()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else if(ac)audio()});
 function tone(f,t=0,d=.25,type='triangle',v=.22){if(!S.sound)return;try{const a=audio(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.015);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(a.destination);o.start(n);o.stop(n+d+.03)}catch(e){}}
 const fx={ok(){[523,659,784].forEach((f,i)=>tone(f,i*.08,.3))},no(){tone(240,0,.18,'sine');tone(200,.12,.22,'sine')},tap(){tone(620,0,.09,'sine',.14)},pop(){tone(900,0,.07,'square',.08);tone(420,.04,.1,'sine')},win(){[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.4))}};
 
@@ -23,7 +27,7 @@ const voiceFor=l=>voices.find(v=>vkey(v)===LANG[l].toLowerCase())||voices.find(v
 const hasVoice=l=>!!voiceFor(l);
 /* recorded voice: packs in /voice add {text:[base64 mp3, word start times]} to VO; the device voice is only a fallback */
 const VO=window.VO=window.VO||{},vbuf={};let vtok=0,vsrc=null;const vfind=(t,l)=>VO[l+'|'+t];
-function packs(...n){n.forEach(k=>{if(document.getElementById('vo-'+k))return;const s=document.createElement('script');s.id='vo-'+k;s.src='voice/'+k+'.js?v=5';document.head.append(s)})}
+function packs(...n){n.forEach(k=>{if(document.getElementById('vo-'+k))return;const s=document.createElement('script');s.id='vo-'+k;s.src='voice/'+k+'.js?v=6';s.onerror=()=>{s.remove();if(!packs[k]){packs[k]=1;setTimeout(()=>{packs[k]=0;packs(k)},1500)}};document.head.append(s)})}
 const packReady=n=>new Promise(r=>{const s=document.getElementById('vo-'+n);if(!s||window.VOK&&VOK[n])return r();s.addEventListener('load',r);s.addEventListener('error',r);setTimeout(r,6000)});
 function vdecode(k){return vbuf[k]=vbuf[k]||new Promise((ok,no)=>{const b=atob(VO[k][0]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);audio().decodeAudioData(u.buffer,ok,no)})}
 function playVoice(ts,l,o){const tok=++vtok,ks=ts.map(t=>l+'|'+t);let i=0;
